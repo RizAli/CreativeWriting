@@ -1,4 +1,58 @@
 [
-  {"id":"01","title":"The Glass House","author":"Eve Chase","exam":"November 2024","section":"paper1","url":"paper1/01-glass-house/","status":"available","description":"Language, structure and critical evaluation."},
-  {"id":"02","title":"A Sound of Thunder","author":"Ray Bradbury","exam":"November 2018","section":"paper1","url":"paper1/02-trex/","status":"coming-soon","description":"Tension, suspense and descriptive language."}
+  {
+    "id": "01",
+    "title": "The Glass House",
+    "author": "Eve Chase",
+    "exam": "November 2024",
+    "section": "paper1",
+    "url": "paper1/01-glass-house/",
+    "status": "available",
+    "description": "Language, structure and critical evaluation.",
+    "resources": [
+      {
+        "label": "Question paper",
+        "url": "paper1/01-glass-house/questions.pdf"
+      },
+      {
+        "label": "Source insert",
+        "url": "paper1/01-glass-house/insert.pdf"
+      }
+    ],
+    "image": "covers/glass-house-cover.png",
+    "imageAlt": "Atmospheric country house in woodland",
+    "skills": [
+      "Creative writing",
+      "Imagery",
+      "Structure",
+      "Q5"
+    ]
+  },
+  {
+    "id": "02",
+    "title": "A Sound of Thunder",
+    "author": "Ray Bradbury",
+    "exam": "November 2018",
+    "section": "paper1",
+    "url": "paper1/02-trex/",
+    "status": "available",
+    "description": "Question 2 language analysis, imagery and creative writing revision.",
+    "resources": [
+      {
+        "label": "Question paper",
+        "url": "paper1/02-trex/questions.pdf"
+      },
+      {
+        "label": "Source insert",
+        "url": "paper1/02-trex/insert.pdf"
+      }
+    ],
+    "image": "covers/trex-cover.png",
+    "imageAlt": "Tyrannosaurus rex in a prehistoric jungle",
+    "skills": [
+      "Metaphors",
+      "Semantic fields",
+      "Vocabulary",
+      "Q2"
+    ]
+  }
 ]
