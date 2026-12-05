@@ -54,5 +54,38 @@
       "Vocabulary",
       "Q2"
     ]
+  },
+    {
+    "id": "03",
+    "title": "An Inspector Calls",
+    "author": "J. B. Priestley",
+    "exam": "English Literature",
+    "section": "literature",
+    "url": "literature/an-inspector-calls/",
+    "status": "available",
+    "description": "Character analysis, themes, historical context, original assessments, green-pen improvements and Grade 9 model answers.",
+    "resources": [
+      {
+        "label": "Full play",
+        "url": "literature/an-inspector-calls/resources/full-text.pdf"
+      },
+      {
+        "label": "Assessment and improvements",
+        "url": "literature/an-inspector-calls/#assessments"
+      }
+    ],
+    "image": "literature/an-inspector-calls/images/cover.jpg",
+    "imageAlt": "A mysterious inspector standing in an Edwardian doorway",
+    "skills": [
+      "Character analysis",
+      "Themes",
+      "Historical context",
+      "Essay writing",
+      "AO1",
+      "AO2",
+      "AO3",
+      "AO4",
+      "Grade 9"
+    ]
   }
 ]
