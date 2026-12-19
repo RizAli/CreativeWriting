@@ -61,7 +61,8 @@ label{font-weight:600;font-size:14px;display:block;margin:0 0 6px}
 .ann{font:inherit;color:inherit;background:var(--gold);border:0;border-radius:4px;padding:0 3px;cursor:pointer;text-align:left}
 .ann:hover{background:#e9bf5e}
 .ann[aria-pressed="true"]{background:var(--accent);color:#fff}
-.notebox{min-height:96px;margin-top:14px;border-left:4px solid var(--accent);background:#eef4f1;border-radius:0 10px 10px 0;padding:14px 16px}
+.annotate{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.notebox{position:sticky;top:76px;min-height:96px;margin-top:0;font-size:16px;border-left:4px solid var(--accent);background:#eef4f1;border-radius:0 10px 10px 0;padding:14px 16px}
 .notebox .ttl{font-weight:600;margin:0 0 4px}
 .notebox .muted{color:var(--muted);font-size:15px;margin:0}
 
@@ -114,7 +115,7 @@ details.q .body p{margin-top:14px}
 .model{font:400 17px/1.65 var(--display);background:#eef4f1;border-radius:12px;padding:16px 18px;margin-top:12px}
 
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:640px){.grid2{grid-template-columns:1fr}h1{font-size:38px}.poem{padding:20px 18px;font-size:17px}}
+@media (max-width:640px){.grid2,.annotate{grid-template-columns:1fr}.notebox{position:static}h1{font-size:38px}.poem{padding:20px 18px;font-size:17px}}
 footer{padding:30px 0 60px;color:var(--muted);font-size:14px}
 </style>
 </head>
@@ -173,10 +174,12 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:14px}
     <div class="stepnum">Step 2</div>
     <h2>Read and annotate</h2>
     <p>Read the poem, then click each <span class="tag">highlighted phrase</span> to see what it shows about the speaker and his wife.</p>
-    <article class="poem" id="poem" aria-label="The Farmer's Bride"></article>
-    <div class="notebox" id="note" aria-live="polite">
-      <p class="ttl">Click a highlighted phrase</p>
-      <p class="muted">Each note explains one technique and its effect. You will use these ideas in your paragraph.</p>
+    <div class="annotate">
+      <article class="poem" id="poem" aria-label="The Farmer's Bride"></article>
+      <aside class="notebox" id="note" aria-live="polite">
+        <p class="ttl">Click a highlighted phrase</p>
+        <p class="muted">Each note explains one technique and its effect. You will use these ideas in your paragraph.</p>
+      </aside>
     </div>
   </div>
 </section>
