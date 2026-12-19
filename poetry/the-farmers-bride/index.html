@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Farmer's Bride lesson</title>
+<meta name="claude:search" content="Interactive classroom lesson on Charlotte Mew's poem The Farmer's Bride for GCSE English Literature. Students annotate the poem by clicking highlighted quotations, sort words by theme, answer stanza questions, take a quiz, and draft a Level 9 paragraph with a checklist. Covers dramatic monologue, possession, animal imagery, and the speaker's unreliability.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* Plan: a quiet paper-and-ink reading lesson. One accent (deep green), one highlight (warm gold) for annotations. Single theme by choice. */
+:root{
+  --paper:#f5f3ee;
+  --card:#fffdf8;
+  --ink:#1c2321;
+  --muted:#5b6661;
+  --accent:#2e5b4f;
+  --gold:#f2d28a;
+  --rule:#d9d4c7;
+  --bad:#9b3d2e;
+  --good:#2e6b3f;
+  --display:'Newsreader', Georgia, 'Times New Roman', serif;
+  --body:'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);color-scheme:light}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.hero{padding:56px 0 28px;border-bottom:1px solid var(--rule)}
+.backlink{font-size:14px;color:var(--accent);text-decoration:none}
+.backlink:hover{text-decoration:underline}
+.kicker{font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:600 48px/1.05 var(--display);margin:14px 0 10px;text-wrap:balance}
+h2{font:600 30px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+h3{font:600 20px/1.3 var(--body);margin:0 0 8px}
+.lede{font:400 19px/1.55 var(--display);color:#2f3a36;max-width:62ch;margin:0}
+.objectives{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.objectives li{background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:6px 14px;font-size:14px}
+nav.steps{position:sticky;top:0;z-index:5;background:rgba(245,243,238,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:thin}
+nav.steps a{flex:0 0 auto;font-size:14px;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:8px}
+nav.steps a:hover,nav.steps a:focus-visible{background:var(--card);outline:2px solid var(--accent);outline-offset:1px}
+section.step{padding:44px 0;border-bottom:1px solid var(--rule)}
+.stepnum{font:600 13px/1 var(--body);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+p{max-width:66ch;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px 22px;margin:16px 0}
+.btn{font:600 15px/1 var(--body);background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.ann:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+select,textarea{font:400 15px/1.4 var(--body);color:var(--ink);background:#fff;border:1px solid #bdb7a8;border-radius:8px;padding:8px 10px}
+textarea{width:100%;min-height:90px;resize:vertical}
+label{font-weight:600;font-size:14px;display:block;margin:0 0 6px}
+.tag{display:inline-block;font:600 12px/1 var(--body);background:#e3ece8;color:var(--accent);border-radius:6px;padding:5px 8px;margin-right:6px}
+
+/* poem */
+.poem{font:400 18px/1.75 var(--display);background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:26px 28px}
+.stanza{margin:0 0 18px}
+.stanza:last-child{margin-bottom:0}
+.ln{min-height:1.2em}
+.ann{font:inherit;color:inherit;background:var(--gold);border:0;border-radius:4px;padding:0 3px;cursor:pointer;text-align:left}
+.ann:hover{background:#e9bf5e}
+.ann[aria-pressed="true"]{background:var(--accent);color:#fff}
+.notebox{min-height:96px;margin-top:14px;border-left:4px solid var(--accent);background:#eef4f1;border-radius:0 10px 10px 0;padding:14px 16px}
+.notebox .ttl{font-weight:600;margin:0 0 4px}
+.notebox .muted{color:var(--muted);font-size:15px;margin:0}
+
+/* flip cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.flip{perspective:900px;background:none;border:0;padding:0;text-align:left;cursor:pointer;height:150px;font:inherit;color:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip[aria-pressed="true"] .in{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--rule)}
+.flip .front{background:var(--card)}
+.flip .back{background:#e3ece8;transform:rotateY(180deg)}
+.flip .face strong{font:600 19px/1.25 var(--display)}
+.flip .face span{font-size:14px;color:var(--muted);margin-top:8px}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+
+/* sorting */
+.sortgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.sortrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.sortrow b{font:600 17px var(--display)}
+.result{font-weight:600;margin-top:14px;min-height:1.4em}
+.ok{color:var(--good)} .no{color:var(--bad)}
+
+/* accordion */
+details.q{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:0;margin:10px 0}
+details.q summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+details.q[open] summary::after{content:"\2212"}
+details.q .body{padding:0 18px 18px;border-top:1px solid var(--rule)}
+details.q .body p{margin-top:14px}
+.teacher{background:#f3efe4;border:1px dashed #b9ae8f;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:15px}
+.teacher summary{cursor:pointer;font-weight:600}
+
+/* quiz */
+.qz{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;margin:12px 0}
+.qz legend{font:600 18px/1.35 var(--display);padding:0;margin-bottom:10px}
+.qz label.opt{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:6px 0;padding:8px 10px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.qz label.opt:hover{background:#f1efe8}
+.qz input{margin-top:5px;accent-color:var(--accent)}
+.fb{margin-top:8px;font-size:15px;min-height:1.2em}
+.score{font:600 22px var(--display);margin-top:12px}
+
+/* writing */
+.frame{display:grid;gap:12px}
+.counts{font-size:14px;color:var(--muted);margin-top:6px}
+.checks{list-style:none;padding:0;margin:12px 0 0}
+.checks li{padding:4px 0;font-size:15px}
+.checks li::before{content:"\25CB";color:var(--muted);margin-right:8px}
+.checks li.done::before{content:"\2713";color:var(--good);font-weight:700}
+.model{font:400 17px/1.65 var(--display);background:#eef4f1;border-radius:12px;padding:16px 18px;margin-top:12px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}h1{font-size:38px}.poem{padding:20px 18px;font-size:17px}}
+footer{padding:30px 0 60px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="backlink" href="../../">← English Revision Hub</a>
+    <div class="kicker" style="margin-top:18px">GCSE English Literature · Love and relationships</div>
+    <h1>The Farmer's Bride</h1>
+    <p class="lede">Charlotte Mew, first published in 1916. A rural husband tells the story of his marriage. He never lets his wife speak, and the reader has to work out what he is hiding.</p>
+    <ul class="objectives" aria-label="Lesson objectives">
+      <li>Identify a dramatic monologue</li>
+      <li>Analyse possessive and animal language</li>
+      <li>Track the speaker's shifting attitude</li>
+      <li>Write a Level 9 paragraph</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="steps" aria-label="Lesson steps">
+  <div class="wrap">
+    <a href="#s1">1 Form</a>
+    <a href="#s2">2 Annotate</a>
+    <a href="#s3">3 Language</a>
+    <a href="#s4">4 Stanzas</a>
+    <a href="#s5">5 Quiz</a>
+    <a href="#s6">6 Write</a>
+    <a href="#s7">7 Discuss</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- STEP 1 -->
+<section class="step" id="s1">
+  <div class="wrap">
+    <div class="stepnum">Step 1</div>
+    <h2>What is a dramatic monologue?</h2>
+    <p>A dramatic monologue is a poem with one speaker who addresses a listener. The listener never replies, so we only hear one side of the conversation. Click each card to check the key ideas.</p>
+    <div class="flips" id="flips"></div>
+    <div class="card">
+      <h3>Think about it</h3>
+      <p>In <em>The Farmer's Bride</em>, the speaker talks about his wife. Who is the silent listener here, and why would it matter that we never hear her?</p>
+      <details class="teacher">
+        <summary>Teacher note</summary>
+        <p>Students should notice the wife is the subject of the monologue but never the speaker. Expect answers about the reader being forced to imagine her point of view, which is the key idea to build on in Step 4.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 2 -->
+<section class="step" id="s2">
+  <div class="wrap">
+    <div class="stepnum">Step 2</div>
+    <h2>Read and annotate</h2>
+    <p>Read the poem, then click each <span class="tag">highlighted phrase</span> to see what it shows about the speaker and his wife.</p>
+    <article class="poem" id="poem" aria-label="The Farmer's Bride"></article>
+    <div class="notebox" id="note" aria-live="polite">
+      <p class="ttl">Click a highlighted phrase</p>
+      <p class="muted">Each note explains one technique and its effect. You will use these ideas in your paragraph.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3 -->
+<section class="step" id="s3">
+  <div class="wrap">
+    <div class="stepnum">Step 3</div>
+    <h2>Sort the language</h2>
+    <p>Each word or phrase shows one of three ideas. Choose a category for each one, then check your answers.</p>
+    <div class="sortgrid" id="sortgrid"></div>
+    <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button class="btn" id="checkSort">Check answers</button>
+      <button class="btn ghost" id="resetSort">Reset</button>
+    </div>
+    <div class="result" id="sortResult" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- STEP 4 -->
+<section class="step" id="s4">
+  <div class="wrap">
+    <div class="stepnum">Step 4</div>
+    <h2>Stanza by stanza</h2>
+    <p>Open each stanza, answer the question in your own words, then check the answer.</p>
+
+    <details class="q">
+      <summary>Stanza 1: "Three summers since I chose a maid"</summary>
+      <div class="body">
+        <p><strong>Who has the power here, and how do you know?</strong></p>
+        <p>The speaker. He is the only one who makes a choice ("chose"). The wife is passive: she "turned afraid" and her smile "went out".</p>
+      </div>
+    </details>
+    <details class="q">
+      <summary>Stanza 2: "We chased her"</summary>
+      <div class="body">
+        <p><strong>Why does the speaker use "we" and "us" here, not "I"?</strong></p>
+        <p>The violence is communal. The men act as a group, and the place name "Church-Town" suggests the wider community is involved too.</p>
+      </div>
+    </details>
+    <details class="q">
+      <summary>Stanza 3: "She does the work about the house"</summary>
+      <div class="body">
+        <p><strong>Which comparison reveals the most about how he sees her?</strong></p>
+        <p>"To her wild self. But what to me?" He values her only as part of nature, and the rhetorical question shows he is more interested in himself than in her.</p>
+        <details class="teacher"><summary>Teacher note</summary><p>Compare "like a mouse" (small, hidden) with "like a hare" from stanza 2 (hunted). Both animal images describe her as something to control.</p></details>
+      </div>
+    </details>
+    <details class="q">
+      <summary>Stanza 4: "The short days shorten"</summary>
+      <div class="body">
+        <p><strong>How does the winter imagery reflect the speaker's mood?</strong></p>
+        <p>The cold, shortening days and dead leaves suggest loneliness. He wants company, but only for his own comfort: "Some other in the house than we!"</p>
+      </div>
+    </details>
+    <details class="q">
+      <summary>Stanza 5: "She sleeps up in the attic there"</summary>
+      <div class="body">
+        <p><strong>What do you make of "poor maid" and the sudden focus on her body?</strong></p>
+        <p>"Poor" sounds sympathetic but is patronising, because he pities her from a position of control. The shift to physical description is obsessive. His control breaks down, and the poem ends without resolution.</p>
+        <details class="teacher"><summary>Teacher note</summary><p>The attic recalls the confined woman in <em>Jane Eyre</em>. Mew's own family history of mental illness is often read alongside this, but treat it as one possible reading rather than a fact about the poem.</p></details>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- STEP 5 -->
+<section class="step" id="s5">
+  <div class="wrap">
+    <div class="stepnum">Step 5</div>
+    <h2>Check your understanding</h2>
+    <p>Choose one answer per question. You will get feedback straight away.</p>
+    <form id="quiz" aria-label="Quiz on The Farmer's Bride"></form>
+    <div class="score" id="score" aria-live="polite"></div>
+    <button class="btn ghost" id="resetQuiz" style="margin-top:10px">Try again</button>
+  </div>
+</section>
+
+<!-- STEP 6 -->
+<section class="step" id="s6">
+  <div class="wrap">
+    <div class="stepnum">Step 6</div>
+    <h2>Write a Level 9 paragraph</h2>
+    <p>Level 9 answers make a precise point, choose a close quotation, name the technique, and explain its effect with some context and some ambiguity. Fill in each part, then check your draft.</p>
+    <div class="frame">
+      <div><label for="w1">1. Point: what is the poet doing?</label><textarea id="w1" placeholder="Mew presents marriage as..."></textarea></div>
+      <div><label for="w2">2. Evidence: a short quotation</label><textarea id="w2" placeholder='The speaker says "I chose a maid"...'></textarea></div>
+      <div><label for="w3">3. Technique: name it precisely</label><textarea id="w3" placeholder="The verb 'chose' is an example of..."></textarea></div>
+      <div><label for="w4">4. Effect and context: why, and what does it suggest?</label><textarea id="w4" placeholder="This suggests... In the early twentieth century..."></textarea></div>
+    </div>
+    <div class="counts" id="counts">0 words</div>
+    <ul class="checks" id="checks">
+      <li data-k="quote">Includes a short quotation in quotation marks</li>
+      <li data-k="tech">Names a technique (for example simile, imagery, dialect, dash, repetition)</li>
+      <li data-k="ctx">Refers to context or the period (for example rural, marriage, patriarchy, women's rights)</li>
+      <li data-k="amb">Acknowledges that the speaker may be unreliable or complicated (for example "although", "perhaps", "on the surface")</li>
+      <li data-k="len">Has at least 80 words across all four parts</li>
+    </ul>
+    <div style="margin-top:14px"><button class="btn" id="showModel">Show a model paragraph</button></div>
+    <div class="model" id="model" hidden>
+      Mew opens with a verb that turns marriage into a transaction: the speaker "chose" a wife as a farmer might select stock, and "maid" hints at servitude as well as innocence. His hesitation in "Too young maybe" is undercut by the economic reasoning that follows, "more's to do / At harvest-time than bide and woo", which treats courtship as a luxury he cannot afford. Her later fear is presented as a fault, but the poem invites us to see it as the natural response of someone who has been owned.
+    </div>
+  </div>
+</section>
+
+<!-- STEP 7 -->
+<section class="step" id="s7">
+  <div class="wrap">
+    <div class="stepnum">Step 7</div>
+    <h2>Discuss</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Is the speaker sorry?</h3>
+        <p>He admits she was "too young maybe", calls her "poor maid", and has an intense final focus on her body. Decide whether any of this is remorse.</p>
+        <details class="teacher"><summary>Teacher note</summary><p>Strong answers distinguish between an admission, which he makes, and remorse, which he never shows. His tenderness at the end is still possessive.</p></details>
+      </div>
+      <div class="card">
+        <h3>Compare with another monologue</h3>
+        <p>Look at Browning's <em>Porphyria's Lover</em> or <em>My Last Duchess</em>. Both use a possessive male speaker and a silent woman. Which poem makes the speaker's control more disturbing, and why?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Lesson based on AQA GCSE English Literature poetry anthology. Quotations are from the poem as printed in the anthology.</div>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Step 1: flip cards ---------- */
+const FLIPS = [
+  ["One speaker", "We hear only one voice. The other person never replies."],
+  ["Silent listener", "The wife never speaks. We only learn about her through the farmer."],
+  ["Unreliable narrator", "He presents himself as reasonable, but his words reveal control and self-interest."]
+];
+const flipsEl = $('#flips');
+FLIPS.forEach(([front, back]) => {
+  const b = document.createElement('button');
+  b.className = 'flip';
+  b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = '<div class="in"><div class="face front"><strong>' + esc(front) + '</strong><span>Click to flip</span></div><div class="face back"><strong>' + esc(front) + '</strong><span>' + esc(back) + '</span></div></div>';
+  b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'));
+  flipsEl.appendChild(b);
+});
+
+/* ---------- Step 2: annotated poem ---------- */
+const POEM = [
+[
+"Three summers since I chose a maid,",
+"Too young maybe – but more's to do",
+"At harvest-time than bide and woo.",
+"When us was wed she turned afraid",
+"Of love and me and all things human;",
+"Like the shut of a winter's day",
+"Her smile went out, and 'twasn't a woman –",
+"More like a little frightened fay.",
+"One night, in the Fall, she runned away."
+],
+[
+"'Out 'mong the sheep, her be,' they said,",
+"Should properly have been abed;",
+"But sure enough she wasn't there",
+"Lying awake with her wide brown stare.",
+"So over seven-acre field and up-along across the down",
+"We chased her, flying like a hare",
+"Before our lanterns. To Church-Town",
+"All in a shiver and a scare",
+"We caught her, fetched her home at last",
+"And turned the key upon her, fast."
+],
+[
+"She does the work about the house",
+"As well as most, but like a mouse:",
+"Happy enough to chat and play",
+"With birds and rabbits and such as they,",
+"So long as men-folk keep away.",
+"'Not near, not near!' her eyes beseech",
+"When one of us comes within reach.",
+"The women say that beasts in stall",
+"Look round like children at her call.",
+"I've hardly heard her speak at all.",
+"Shy as a leveret, swift as he,",
+"Straight and slight as a young larch tree,",
+"Sweet as the first wild violets, she,",
+"To her wild self. But what to me?"
+],
+[
+"The short days shorten and the oaks are brown,",
+"The blue smoke rises to the low grey sky,",
+"One leaf in the still air falls slowly down,",
+"A magpie's spotted feathers lie",
+"On the black earth spread white with rime,",
+"The berries redden up to Christmas-time.",
+"What's Christmas-time without there be",
+"Some other in the house than we!"
+],
+[
+"She sleeps up in the attic there",
+"Alone, poor maid. 'Tis but a stair",
+"Betwixt us. Oh! my God! the down,",
+"The soft young down of her, the brown,",
+"The brown of her – her eyes, her hair, her hair!"
+]
+];
+
+const ANN = [
+ {q:"I chose a maid", t:"Possession and choice", n:"'Chose' treats a wife like something bought. Only the speaker has the power to select."},
+ {q:"more's to do", t:"Marriage as labour", n:"He justifies marriage economically: work comes first, so courtship seems unnecessary."},
+ {q:"bide and woo", t:"Courtship dismissed", n:"'Bide and woo' is an old phrase for courting. He rejects it as a luxury the farm cannot afford."},
+ {q:"turned afraid", t:"Her fear, presented as a fault", n:"She 'turned' afraid. He never asks why, so her fear reads as ingratitude rather than a reaction to being owned."},
+ {q:"like a little frightened fay", t:"Simile: not quite human", n:"A fay is a fairy. Calling her this makes her strange and removes her from the adult world of wives."},
+ {q:"runned away", t:"Dialect and escape", n:"The non-standard 'runned' marks the rural speaker's voice. Her escape is the first sign that she resists ownership."},
+ {q:"We chased her", t:"Collective violence", n:"'We' shows the men acting as a group. The violence is communal, not just his."},
+ {q:"like a hare", t:"Animal imagery: prey", n:"A hare is a hunted animal. She is treated as prey rather than as a person."},
+ {q:"turned the key upon her, fast", t:"Imprisonment and ownership", n:"'Fast' means both 'quickly' and 'securely'. The key is the physical sign of his power."},
+ {q:"like a mouse", t:"Diminishing simile", n:"A mouse is small and hidden. Her work is useful, but her presence is made to seem insignificant."},
+ {q:"So long as men-folk keep away", t:"Men as a threat", n:"She is only at ease when men are absent. He presents her fear as her oddity."},
+ {q:"her eyes beseech", t:"Non-verbal speech", n:"Her only language is her eyes. The speaker reports her silence rather than hearing her."},
+ {q:"beasts in stall", t:"Women's complicity", n:"The women reinforce the hierarchy. The comparison to animals and children is theirs as well as his."},
+ {q:"But what to me?", t:"Self-centred rhetoric", n:"The question shows he values her only in relation to himself. This is the key turn of the poem."},
+ {q:"Some other in the house than we", t:"Loneliness and 'we'", n:"He wants company for his own comfort. 'We' still shuts her out of the pronoun that describes their marriage."},
+ {q:"poor maid", t:"Patronising pity", n:"'Poor' sounds sympathetic, but he pities her from a position of control."},
+ {q:"her hair, her hair", t:"Fragmented desire", n:"Repetition and exclamation show his control breaking. The desire is possessive, and the poem ends unresolved."}
+];
+
+function markLine(line){
+  let parts = [{t:line, a:null}];
+  ANN.forEach((a, i) => {
+    parts = parts.flatMap(p => {
+      if (p.a !== null) return [p];
+      const idx = p.t.indexOf(a.q);
+      if (idx < 0) return [p];
+      return [{t:p.t.slice(0, idx), a:null}, {t:a.q, a:i}, {t:p.t.slice(idx + a.q.length), a:null}];
+    });
+  });
+  return parts.map(p => p.a === null ? esc(p.t) : '<button class="ann" data-i="' + p.a + '" aria-pressed="false">' + esc(p.t) + '</button>').join('');
+}
+
+const poemEl = $('#poem');
+POEM.forEach(st => {
+  const div = document.createElement('div');
+  div.className = 'stanza';
+  st.forEach(line => {
+    const d = document.createElement('div');
+    d.className = 'ln';
+    d.innerHTML = markLine(line) || '&nbsp;';
+    div.appendChild(d);
+  });
+  poemEl.appendChild(div);
+});
+
+let activeBtn = null;
+poemEl.addEventListener('click', e => {
+  const b = e.target.closest('.ann');
+  if (!b) return;
+  const a = ANN[+b.dataset.i];
+  if (activeBtn) activeBtn.setAttribute('aria-pressed', 'false');
+  b.setAttribute('aria-pressed', 'true');
+  activeBtn = b;
+  $('#note').innerHTML = '<p class="ttl">' + esc(a.t) + '</p><p class="muted">"' + esc(a.q) + '": ' + esc(a.n) + '</p>';
+});
+
+/* ---------- Step 3: sorting ---------- */
+const CATS = {o:"Ownership and control", n:"Animals and nature", s:"Silence and voice"};
+const WORDS = [
+ {w:"chose", c:"o"}, {w:"key", c:"o"}, {w:"maid", c:"o"},
+ {w:"hare", c:"n"}, {w:"mouse", c:"n"}, {w:"violets", c:"n"},
+ {w:"beseech", c:"s"}, {w:"speak", c:"s"}
+];
+const sortGrid = $('#sortgrid');
+WORDS.forEach((item, i) => {
+  const row = document.createElement('div');
+  row.className = 'sortrow';
+  let opts = '<option value="">Choose…</option>';
+  Object.keys(CATS).forEach(k => { opts += '<option value="' + k + '">' + esc(CATS[k]) + '</option>'; });
+  row.innerHTML = '<b>' + esc(item.w) + '</b><select id="sort' + i + '" aria-label="Category for ' + esc(item.w) + '">' + opts + '</select>';
+  sortGrid.appendChild(row);
+});
+$('#checkSort').addEventListener('click', () => {
+  let right = 0;
+  WORDS.forEach((item, i) => {
+    const v = $('#sort' + i).value;
+    if (v === item.c) right++;
+  });
+  $('#sortResult').innerHTML = right === WORDS.length
+    ? '<span class="ok">All ' + WORDS.length + ' correct. Well done.</span>'
+    : '<span class="no">' + right + ' of ' + WORDS.length + ' correct. Check the words you are unsure about and try again.</span>';
+});
+$('#resetSort').addEventListener('click', () => {
+  WORDS.forEach((_, i) => { $('#sort' + i).value = ''; });
+  $('#sortResult').textContent = '';
+});
+
+/* ---------- Step 5: quiz ---------- */
+const QUIZ = [
+ {q:"What is the term for a poem in which one speaker addresses a listener who never replies?", o:["Sonnet","Dramatic monologue","Elegy","Ballad"], a:1, fb:"A dramatic monologue gives one voice and a silent listener. Here we only ever hear the farmer."},
+ {q:"Which word in the first line shows the speaker's power?", o:["three","maid","chose","summers"], a:2, fb:"'Chose' shows he selects the wife, and she has no say."},
+ {q:"The simile 'flying like a hare' suggests the wife is best described as:", o:["a guest being welcomed","prey being hunted","a close friend"], a:1, fb:"A hare is hunted. The image treats her as an animal to be caught."},
+ {q:"Who never has a direct voice in the poem?", o:["The speaker","The wife","The women"], a:1, fb:"The women speak only in reported speech, and the wife communicates with her eyes."},
+ {q:"'Alone, poor maid' is best described as:", o:["sincere remorse","patronising pity","anger at her escape"], a:1, fb:"He pities her from a position of control, which makes his sympathy hollow."},
+ {q:"How does the final stanza change the poem?", o:["It resolves the conflict with a happy ending","It shows his desire becoming obsessive as his control breaks","It introduces a new speaker"], a:1, fb:"The repetition of 'her hair, her hair' and the exclamations show his control breaking down."}
+];
+const quizEl = $('#quiz');
+QUIZ.forEach((item, qi) => {
+  const fs = document.createElement('fieldset');
+  fs.className = 'qz';
+  fs.id = 'q' + qi;
+  let html = '<legend>' + (qi + 1) + '. ' + esc(item.q) + '</legend>';
+  item.o.forEach((opt, oi) => {
+    html += '<label class="opt"><input type="radio" name="q' + qi + '" value="' + oi + '"><span>' + esc(opt) + '</span></label>';
+  });
+  html += '<div class="fb" aria-live="polite"></div>';
+  fs.innerHTML = html;
+  quizEl.appendChild(fs);
+});
+quizEl.addEventListener('change', e => {
+  const qi = +e.target.name.slice(1);
+  const item = QUIZ[qi];
+  const fb = $('#q' + qi + ' .fb');
+  const picked = +e.target.value;
+  fb.innerHTML = picked === item.a
+    ? '<span class="ok">Correct. ' + esc(item.fb) + '</span>'
+    : '<span class="no">Not quite. ' + esc(item.fb) + '</span>';
+  updateScore();
+});
+function updateScore(){
+  let right = 0, answered = 0;
+  QUIZ.forEach((item, qi) => {
+    const sel = document.querySelector('input[name="q' + qi + '"]:checked');
+    if (sel) { answered++; if (+sel.value === item.a) right++; }
+  });
+  $('#score').textContent = 'Score: ' + right + ' of ' + QUIZ.length + (answered < QUIZ.length ? ' (' + answered + ' answered)' : '');
+}
+$('#resetQuiz').addEventListener('click', () => {
+  quizEl.reset();
+  document.querySelectorAll('#quiz .fb').forEach(f => f.textContent = '');
+  $('#score').textContent = '';
+});
+
+/* ---------- Step 6: writing checklist ---------- */
+const TECH = ["simile","imagery","metaphor","dialect","enjambment","dash","repetition","pronoun","rhetorical","exclamation","monologue","caesura","sibilance","personification","diminutive"];
+const CTX = ["1916","rural","marriage","patriarch","women","property","society","farm","Victorian","Edwardian","power"];
+const AMB = ["although","perhaps","may","might","suggest","ambiguous","on the surface","however","yet","unreliable","complex"];
+const ids = ['w1','w2','w3','w4'];
+function checkWriting(){
+  const all = ids.map(id => $('#' + id).value).join(' ');
+  const low = all.toLowerCase();
+  const words = all.trim() ? all.trim().split(/\s+/).length : 0;
+  $('#counts').textContent = words + ' word' + (words === 1 ? '' : 's') + ' across the four parts';
+  const checks = {
+    quote: /"[^"]{2,}"|'[^']{2,}'/.test(all) && ($('#w2').value.trim().length > 0),
+    tech: TECH.some(t => low.includes(t)) || low.includes("pronoun"),
+    ctx: CTX.some(t => low.includes(t.toLowerCase())),
+    amb: AMB.some(t => low.includes(t)),
+    len: words >= 80
+  };
+  document.querySelectorAll('#checks li').forEach(li => {
+    li.classList.toggle('done', !!checks[li.dataset.k]);
+  });
+}
+ids.forEach(id => $('#' + id).addEventListener('input', checkWriting));
+checkWriting();
+$('#showModel').addEventListener('click', () => {
+  const m = $('#model');
+  m.hidden = !m.hidden;
+  $('#showModel').textContent = m.hidden ? 'Show a model paragraph' : 'Hide the model paragraph';
+});
+</script>
+</body>
+</html>
