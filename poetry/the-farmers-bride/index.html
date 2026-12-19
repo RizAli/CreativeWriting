@@ -115,7 +115,7 @@ details.q .body p{margin-top:14px}
 .model{font:400 17px/1.65 var(--display);background:#eef4f1;border-radius:12px;padding:16px 18px;margin-top:12px}
 
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:640px){.grid2,.annotate{grid-template-columns:1fr}.notebox{position:static}h1{font-size:38px}.poem{padding:20px 18px;font-size:17px}}
+@media (max-width:640px){.grid2,.annotate{grid-template-columns:1fr}.notebox{position:sticky;top:auto;bottom:0;z-index:4;max-height:38vh;overflow:auto;margin:0 -20px;border-radius:14px 14px 0 0;box-shadow:0 -6px 18px #1c232326}h1{font-size:38px}.poem{padding:20px 18px;font-size:17px}}
 footer{padding:30px 0 60px;color:var(--muted);font-size:14px}
 </style>
 </head>
