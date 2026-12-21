@@ -55,7 +55,7 @@
       "Q2"
     ]
   },
-    {
+  {
     "id": "03",
     "title": "An Inspector Calls",
     "author": "J. B. Priestley",
@@ -103,6 +103,40 @@
       "Possession",
       "Animal imagery",
       "Level 9"
+    ]
+  },
+  {
+    "id": "05",
+    "title": "Spot It, Quote It, Tell Us Why",
+    "author": "15 revision songs · 30 language techniques",
+    "exam": "Paper 1 Question 2",
+    "section": "paper1",
+    "url": "https://rizsources.com/english-language/paper-1-techniques/",
+    "status": "available",
+    "description": "Catchy revision songs that teach each language technique with a definition, an example and its effect, plus a self-test mode and quick-reference table.",
+    "resources": [],
+    "skills": [
+      "Language techniques",
+      "Effects",
+      "Q2",
+      "Revision songs"
+    ]
+  },
+  {
+    "id": "06",
+    "title": "Love and Relationships Poetry",
+    "author": "All 15 AQA anthology poems",
+    "exam": "Poetry anthology",
+    "section": "poetry-anthology",
+    "url": "https://rizsources.com/poetry/love-and-relationships/",
+    "status": "available",
+    "description": "Summaries, form, context and key quotations for every poem in the cluster, with a themes grid and a comparison planner.",
+    "resources": [],
+    "skills": [
+      "Love and Relationships",
+      "Comparison",
+      "Context",
+      "AO2"
     ]
   }
 ]
