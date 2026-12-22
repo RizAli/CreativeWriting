@@ -99,7 +99,151 @@
         "notes-3.jpg",
         "notes-4.jpg",
         "notes-5.jpg"
-      ]
+      ],
+      "character": "Sheila Birling"
+    },
+    {
+      "id": "q02",
+      "type": "model",
+      "character": "Inspector Goole",
+      "title": "The Inspector and the need for social change (June 2024 Q2)",
+      "exam": "AQA English Literature (8702) · Paper 2 (8702/2R) · Section A · June 2024 · Question 02",
+      "question": "How does Priestley use the Inspector to suggest the need for social change in An Inspector Calls?",
+      "marks": "30 + 4 SPaG = 34",
+      "time": "45 minutes recommended (whole paper: 2 hours 15 minutes)",
+      "download": "resources/inspector-grade-9-model-answer.docx",
+      "paragraphs": [
+        {
+          "title": "Introduction",
+          "grade9": "Priestley presents the Inspector as a powerful character who challenges selfishness and inequality. He uses the Inspector as a mouthpiece for his socialist beliefs, encouraging people to care for one another. Through the Inspector, Priestley suggests that society must change to prevent the suffering of vulnerable people like Eva Smith."
+        },
+        {
+          "title": "1. Power and authority",
+          "grade9": "Priestley presents the Inspector as a powerful figure through the stage directions <b>“massiveness, solidity and purposefulness.”</b> The tricolon suggests that the Inspector has confidence and moral authority. Unlike Mr Birling, whose power comes from wealth, the Inspector’s power comes from truth and justice. When he arrives, the lighting becomes <b>“brighter and harder”</b>, symbolising the exposure of the family’s secrets. Priestley suggests that society must recognise its faults before it can change.",
+          "argument": "P – Power",
+          "quotation": "“massiveness, solidity and purposefulness”",
+          "method": "Tricolon: moral authority"
+        },
+        {
+          "title": "2. Challenging capitalism",
+          "grade9": "The Inspector challenges the selfish attitudes of the upper classes when he states, <b>“Public men, Mr Birling, have responsibilities as well as privileges.”</b> The contrast between “responsibilities” and “privileges” suggests that wealthy people should use their power to help others rather than exploit them. In 1912, working-class people had limited power and protection. Priestley uses the Inspector to criticise capitalism and encourage a fairer society.",
+          "argument": "A – Against capitalism",
+          "quotation": "“responsibilities as well as privileges”",
+          "method": "Contrast: power brings duty"
+        },
+        {
+          "title": "3. Collective responsibility",
+          "grade9": "Priestley promotes collective responsibility through the Inspector’s statement, <b>“We are members of one body.”</b> The metaphor suggests that everyone in society is connected. If one person suffers, society as a whole is affected. The inclusive pronoun “we” involves both the characters and the audience. Writing in 1945, Priestley wanted people to rebuild society through cooperation after the suffering of two world wars. He suggests that social change begins when people accept responsibility for others.",
+          "argument": "C – Collective responsibility",
+          "quotation": "“We are members of one body”",
+          "method": "Metaphor: society is connected"
+        },
+        {
+          "title": "4. Warning society",
+          "grade9": "The Inspector warns that people who refuse to change will experience <b>“fire and blood and anguish.”</b> The tricolon creates violent imagery, showing the dangerous consequences of selfishness. This also creates dramatic irony because the audience knows about the two world wars, while the characters in 1912 do not. The cyclical ending, where another inspector is announced, suggests that society will repeat its mistakes until it learns its lesson. Priestley presents social change as a necessity rather than a choice.",
+          "argument": "E – Effects of refusing to change",
+          "quotation": "“fire and blood and anguish”",
+          "method": "Tricolon: selfishness leads to suffering"
+        },
+        {
+          "title": "Conclusion",
+          "grade9": "Ultimately, Priestley uses the Inspector as a symbol of justice, equality and social responsibility. Through his powerful message, Priestley encourages the audience to reject selfishness and create a fairer society where everyone is valued."
+        }
+      ],
+      "revision": {
+        "mnemonic": "PACE",
+        "objectives": [
+          [
+            "AO1 (12 marks)",
+            "Clear argument, relevant quotations and whole-play understanding."
+          ],
+          [
+            "AO2 (12 marks)",
+            "Analyses language, lighting, stage directions, dramatic irony and cyclical structure."
+          ],
+          [
+            "AO3 (6 marks)",
+            "Links 1912 inequality and 1945 rebuilding to Priestley’s message."
+          ],
+          [
+            "AO4 (4 marks)",
+            "Clear, accurate sentences and academic vocabulary."
+          ]
+        ],
+        "petal": [
+          [
+            "Point",
+            "Priestley presents..."
+          ],
+          [
+            "Evidence",
+            "This is shown when..."
+          ],
+          [
+            "Technique",
+            "The metaphor/tricolon..."
+          ],
+          [
+            "Analysis",
+            "This suggests..."
+          ],
+          [
+            "Link",
+            "Priestley therefore encourages social change."
+          ]
+        ],
+        "keywords": [
+          [
+            "Mouthpiece",
+            "expresses the writer’s beliefs."
+          ],
+          [
+            "Moral authority",
+            "power based on right and wrong."
+          ],
+          [
+            "Capitalism",
+            "private ownership and profit."
+          ],
+          [
+            "Socialism",
+            "collective ownership and greater equality."
+          ],
+          [
+            "Collective responsibility",
+            "caring for others."
+          ],
+          [
+            "Dramatic irony",
+            "audience knows more than characters."
+          ],
+          [
+            "Cyclical ending",
+            "returns to a similar situation."
+          ],
+          [
+            "Tricolon",
+            "group of three."
+          ]
+        ],
+        "plan": [
+          "5 min planning",
+          "3 min introduction",
+          "30 min four paragraphs",
+          "4 min conclusion",
+          "3 min checking"
+        ],
+        "checklist": [
+          "Clear thesis",
+          "Four PACE arguments",
+          "Relevant quotations",
+          "Analyse methods",
+          "Link context",
+          "Explain writer’s intention",
+          "Conclusion",
+          "Check SPaG"
+        ]
+      }
     }
   ],
   "resources": {
