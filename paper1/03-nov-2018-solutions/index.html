@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>November 2018 Paper 1 | Step-by-step solutions</title>
-<meta name="description" content="Step-by-step Grade 9 solutions to AQA GCSE English Language Paper 1, November 2018: Question 4 and Question 5.">
+<meta name="description" content="Step-by-step Grade 9 solutions to AQA GCSE English Language Paper 1, November 2018: Questions 1 to 5.">
 <style>
 :root{--ink:#182438;--muted:#5b6b7f;--border:#e1e7ef;--blue:#2563eb;--green:#047857;--bg:#f5f7fb}
 *{box-sizing:border-box}
@@ -16,9 +16,9 @@ header{background:#fff;border-bottom:1px solid var(--border)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
 h1{font-size:19px;margin:0}small,.muted{color:var(--muted)}
 .resources{margin-top:16px;padding:14px 20px;background:#fff;border:1px solid var(--border);border-radius:12px;display:flex;gap:8px 16px;flex-wrap:wrap}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
 .tab{border:2px solid var(--border);background:#fff;border-radius:14px;padding:14px 18px;text-align:left;color:var(--ink)}
-.tab b{display:block;font-size:18px}.tab span{color:var(--muted);font-size:14px}
+.tab b{display:block;font-size:16px}.tab span{color:var(--muted);font-size:14px}
 .tab[aria-pressed=true]{border-color:var(--blue);background:#eff6ff}
 .soon{margin:10px 2px 0;font-size:14px}
 .shell{display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px;padding-top:20px;padding-bottom:30px}
@@ -56,8 +56,8 @@ img.photo{width:100%;border-radius:10px;display:block}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--border);padding:10px}
 .timer{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}
 del{color:#b91c1c}ins{color:#047857;font-weight:700;text-decoration:none}
-@media(max-width:900px){.wrap{padding-left:12px;padding-right:12px}.shell{display:block}nav{position:static;display:flex;overflow-x:auto;gap:4px;margin-bottom:14px;padding:8px}nav button{width:auto;flex:none;max-width:170px}}
-@media(max-width:620px){.g2,.g3{grid-template-columns:1fr}.panel{padding:16px}h2{font-size:23px}.big{font-size:18px}.tab{padding:12px}.tab b{font-size:16px}.foot .btn{flex:1}}
+@media(max-width:900px){.tabs{grid-template-columns:1fr 1fr;gap:8px}.tab:last-child:nth-child(odd){grid-column:1/-1}.wrap{padding-left:12px;padding-right:12px}.shell{display:block}nav{position:static;display:flex;overflow-x:auto;gap:4px;margin-bottom:14px;padding:8px}nav button{width:auto;flex:none;max-width:170px}}
+@media(max-width:620px){.g2,.g3{grid-template-columns:1fr}.panel{padding:16px}h2{font-size:23px}.big{font-size:18px}.tab{padding:10px 12px}.foot .btn{flex:1}}
 @media print{header,nav,.tabs,.soon,.resources,.foot,.actions,.key{display:none!important}.shell{display:block}}
 </style>
 </head>
@@ -66,7 +66,7 @@ del{color:#b91c1c}ins{color:#047857;font-weight:700;text-decoration:none}
 <div class="wrap">
 <section class="resources" aria-label="Exam resources"><strong>Open these first</strong><a href="../02-trex/questions.pdf" target="_blank" rel="noopener">Question paper (PDF)</a><a href="../02-trex/insert.pdf" target="_blank" rel="noopener">Source insert (PDF)</a><a href="../02-trex/">Question 2 lesson on this paper</a></section>
 <div class="tabs" id="tabs"></div>
-<p class="soon muted">Each question stands alone, so start with either one. Questions 1 to 3 will be added next.</p>
+<p class="soon muted">Each question stands alone, so start with any one.</p>
 <div class="shell"><nav id="nav" aria-label="Steps"></nav><main id="main" tabindex="-1" style="outline:0"></main></div>
 </div>
 <script>
@@ -75,6 +75,8 @@ const store={get(k,d=''){try{return localStorage.getItem('nov18-'+k)??d}catch{re
 
 /* ---------- Highlight keys. In model text, [[x|words]] tags words with key x ---------- */
 const KEYS={
+ q2:{p:['Point','#dbeafe','#1d4ed8'],e:['Evidence','#dcfce7','#166534'],m:['Method','#ede9fe','#6d28d9'],z:['Zoom in','#fce7f3','#9d174d'],f:['Effect','#ffedd5','#9a3412']},
+ q3:{w:['Where','#dbeafe','#1d4ed8'],t:['Structural feature','#ede9fe','#6d28d9'],e:['Evidence','#dcfce7','#166534'],f:['Effect','#ffedd5','#9a3412']},
  q4:{j:['Judgement','#dbeafe','#1d4ed8'],e:['Evidence','#dcfce7','#166534'],m:['Method','#ede9fe','#6d28d9'],f:['Effect','#ffedd5','#9a3412'],h:['How far?','#fce7f3','#9d174d']},
  q5:{i:['Imagery','#dbeafe','#1d4ed8'],s:['Senses','#dcfce7','#166534'],c:['Short for impact','#ffedd5','#9a3412'],p:['Punctuation','#ede9fe','#6d28d9'],l:['Structure link','#fce7f3','#9d174d']}
 };
@@ -96,6 +98,104 @@ const writeStep=(w,set)=>panel('Your task',`<p>${w.task}</p>${w.read?`<p class="
  panel('Write it yourself first',box(w.id,w.label||'Your paragraph')+`<p class="muted" style="margin:10px 0 0">Stuck? Open one level of help at a time, then go back to your own writing.</p>`+
  reveals([['1. Give me a hint',list(w.hints)],['2. Sentence starters',list(w.starters),'starter'],['3. Compare with Grade 9',modelBox(w.model,set)+`<div class="why"><b>Why this reaches the top level</b>${list(w.why)}</div>`,'model']]))+
  panel('Improve yours',`<p>${w.improve}</p>`);
+
+const bands8=x=>`<div class="scroll" style="margin-top:14px"><table><tr><th>Marks</th><th>What it looks like</th></tr><tr><td>7–8</td><td><b>Perceptive and detailed.</b> Analyses the effects of ${x} choices with well-chosen evidence and accurate terms.</td></tr><tr><td>5–6</td><td><b>Clear.</b> Explains effects clearly with relevant examples.</td></tr><tr><td>3–4</td><td><b>Some understanding.</b> Comments on effects, but in general terms.</td></tr><tr><td>1–2</td><td><b>Simple.</b> Spots a feature with little explanation.</td></tr></table></div>`;
+/* ================= QUESTION 1 ================= */
+const Q1=[
+['Understand the question',()=>panel('What the question asks',`<p>List <b>four things about this jungle</b> from lines 1 to 9. You earn one mark for each correct point.</p><div class="grid g3"><div class="tile"><b>4 marks</b><p>One for each correct thing.</p></div><div class="tile"><b>Lines 1 to 9 only</b><p>Stop before “Suddenly it all ceased”.</p></div><div class="tile"><b>About 5 minutes</b><p>A suggested time. Save the rest for longer questions.</p></div></div><p class="note">There is no need to analyse. No techniques, no effects, no “this suggests”.</p>`)+
+panel('Quick check',quiz([['What must every answer be about?',['Eckels','The jungle','The Tyrannosaurus Rex'],1,'The question says “about this jungle”, so make the jungle your subject.'],['What is the best way to write your answers?',['Four short statements','One long paragraph','Four analysed quotations'],0,'Short statements are quick and easy to mark.']]))],
+['Find the facts',()=>panel('Read with a purpose',`<p>Open the <a href="../02-trex/insert.pdf" target="_blank" rel="noopener">source insert</a> and draw a line under line 9. Underline every fact about the jungle: its <b>size</b>, its <b>sounds</b>, its <b>air</b> and its <b>animals</b>.</p>`)+
+panel('Would it earn the mark?',`<p>Imagine that a student wrote each of these.</p>`+quiz([
+['The jungle was broad.',['Yes','No'],0,'Line 1 says this directly.'],
+['There were tigers in the jungle.',['Yes','No'],1,'Eckels lists animals he has hunted before. They are not in this jungle.'],
+['Pterodactyls were flying above it.',['Yes','No'],0,'Line 2 describes them soaring in the sky.'],
+['Eckels was shaking.',['Yes','No'],1,'This is true, but it is about Eckels and not the jungle.'],
+['It was misty.',['Yes','No'],0,'Travis whispers that the creature is “in the mist”.'],
+['It had tall trees.',['Yes','No'],1,'This sounds sensible, but lines 1 to 9 never mention trees. They say that the jungle itself was high.']]))],
+['Write your four answers',()=>panel('Write it yourself first',box('q1ans','Four things about the jungle')+reveals([
+['1. Give me a hint',list(['Look for two facts about its size in line 1.','What is moving in the sky?','Line 9 lists several different sounds.'])],
+['2. Sentence starters',list(['The jungle was…','The sky was filled with…','There was… in the jungle.','You could hear…']),'starter'],
+['3. Compare with full marks',`<ol style="margin:0;padding-left:22px"><li>The jungle was high.</li><li>The jungle was broad.</li><li>Pterodactyls were soaring above it.</li><li>It was full of rustlings.</li></ol><div class="why"><b>Why this earns 4 out of 4</b>${list(['Each answer gives one clear fact about the jungle.','All four come from lines 1 to 9.','Nothing is repeated and no time is wasted on analysis.'])}<p style="margin:10px 0 0"><b>Other correct answers include:</b> it was wide, it was misty, the sky was filled with sounds, it was full of twitterings, murmurs or sighs.</p></div>`,'model']]))+
+panel('Improve yours',`<p>Check that you have four <b>different</b> facts. “High” and “tall” are the same fact, so together they would earn only one mark.</p>`)],
+['Mark it and move on',()=>panel('Mark your own answer',checks('q1c',['I wrote four separate things.','Every answer is about the jungle.','Every answer comes from lines 1 to 9.','I did not write the same fact twice.','I did not analyse or explain.']))+
+panel('Now try it against the clock',`<p>Cover your answers, start the timer and find four things again. Choose <b>different</b> facts this time.</p>${timer(5)}<div style="margin-top:14px">${box('q1solo','My timed answer',true)}</div>`)]
+];
+
+/* ================= QUESTION 2 ================= */
+const q2w=[
+{id:'q2p1',name:'Paragraph 1: a living machine',task:'Explain how the writer uses the language of <b>machines</b> to describe the dinosaur’s body.',read:'Reread <b>lines 16 to 20</b> of the insert before you write.',
+hints:['Find three words that you might hear in a garage or a factory.','A piston moves again and again. What does that suggest about the dinosaur’s legs?','How would you feel facing something that cannot get tired?'],
+starters:['Bradbury describes the dinosaur as if it were…','The metaphor “…” suggests…','The word “…” implies…'],
+model:`[[p|Bradbury describes the dinosaur as though it has been engineered rather than born.]] [[m|A semantic field of machinery]] runs through [[e|“oiled”]], [[e|“piston”]] and [[e|“steel mesh”]]. [[m|The metaphor]] of the [[e|“piston”]] is especially powerful, [[z|because a piston drives forward repeatedly, without effort or feeling.]] [[f|The reader imagines a creature that will never tire, hesitate or show mercy.]] As these hard, industrial words are mixed with [[e|“muscle”]] and [[e|“bone”]], [[f|the dinosaur seems unnatural, combining the hunger of an animal with the efficiency of a weapon.]]`,
+why:['It groups three words into one pattern, then zooms in on the best one.','It explains what a piston <b>does</b>, so the effect is precise.','The last sentence considers what happens when two kinds of language are mixed.'],
+improve:'Check that you have explained at least <b>one single word</b> in detail. Ask yourself: why this word and not another?'},
+{id:'q2p2',name:'Paragraph 2: power and precision',task:'Explore the <b>contrast</b> between the dinosaur’s huge power and its delicate hands.',read:'Reread <b>lines 16 to 22</b>. Look at the claws and the arms.',
+hints:['What does the word “god” suggest about the humans watching?','What kind of person has a watchmaker’s hands?','Toys are picked up, examined and dropped. How does that make the men look?'],
+starters:['The dinosaur is presented as both… and…','In contrast, the adjective “…” suggests…','The simile “…” makes the men seem…'],
+model:`[[p|Bradbury also makes the creature disturbing by contrasting enormous power with careful precision.]] [[m|The metaphor]] [[e|“great evil god”]] [[z|suggests a being that decides who lives and who dies, while “evil” implies that it would enjoy the choice.]] We might expect such a creature to be clumsy, yet it has [[e|“delicate watchmaker’s claws”]]. [[z|A watchmaker is patient, skilled and exact,]] [[f|so the reader senses that this violence could be controlled and deliberate.]] [[m|The simile]] of examining [[e|“men like toys”]] completes the idea: [[f|the hunters are no longer in charge of the hunt, but have become small objects for the dinosaur’s curiosity.]]`,
+why:['It is built around a contrast, which is more perceptive than listing techniques.','It zooms in on “god”, “evil” and “watchmaker” separately.','It recognises that the hunters have become the hunted.'],
+improve:'Try adding a sentence that begins “We might expect…, yet…” It helps you to explain a contrast.'},
+{id:'q2p3',name:'Paragraph 3: the head and the sentences',task:'Analyse how the writer describes the <b>head</b>, and comment on at least one <b>sentence form</b>.',read:'Reread <b>lines 22 to 26</b>. Look for the shortest sentence.',
+hints:['“Fence” and “daggers” suggest two different dangers. What are they?','What emotion is left in the eyes?','How does the length of the sentences change when the mouth closes?'],
+starters:['As the description reaches the head,…','The noun “…” suggests…, whereas “…” suggests…','The short sentence “…” creates…'],
+model:`[[p|As the description reaches the head, Bradbury focuses on how impossible it would be to escape.]] The teeth are [[e|“a fence”]] and also [[e|“like daggers”]]: [[z|the first suggests being trapped, while the second suggests being killed.]] Its eyes are [[e|“empty of all expression save hunger”]], [[f|so the reader understands that pleading or bargaining would be useless.]] [[m|After several long, detailed sentences, the short statement]] [[e|“It closed its mouth in a death grin”]] [[f|falls like the snap of a trap.]] [[z|The noun “grin” is horribly human,]] [[f|as if the dinosaur already knows how the hunt will end.]] [[m|The repeated sentence opening “It” followed by a verb]] [[f|then keeps the creature advancing, leaving the reader as little time to react as the hunters have.]]`,
+why:['It separates two images in one phrase: “fence” and “daggers”.','It analyses sentence length <b>and</b> says what the change feels like.','It ends on the reader’s experience, not on a list of features.'],
+improve:'Do you mention sentence forms? Look for one short sentence and explain why it comes <b>where it does</b>.'}
+];
+const Q2=[
+['Understand the question',()=>panel('What the question asks',`<p>How does the writer use language in <b>lines 16 to 26</b> to describe the Tyrannosaurus Rex?</p><div class="grid g3"><div class="tile"><b>8 marks</b><p>The extract is printed in your question paper.</p></div><div class="tile"><b>AO2: language</b><p>Words, techniques and sentence forms.</p></div><div class="tile"><b>About 10 minutes</b><p>Three focused paragraphs is a useful target.</p></div></div><p class="note">“How” is the key word. Say what the writer does, then explain what it makes us think, feel or imagine.</p>`)+
+panel('Quick check',quiz([['Which comment is about language?',['The metaphor “piston” suggests relentless power','The extract begins quietly and ends with an attack','I agree that the dinosaur is terrifying'],0,'The second comment is about structure (Question 3) and the third is evaluation (Question 4).'],['How many techniques should you name?',['As many as possible','A few, explained in depth'],1,'Depth earns more than spotting.']]))],
+['Find your evidence',()=>panel('Match the method',`<p>Read lines 16 to 26, then decide what each example is.</p>`+quiz([
+['“great evil god”',['Metaphor','Simile','Short sentence'],0,'The dinosaur is described as if it were a god.'],
+['“teeth like daggers”',['Metaphor','Simile','List'],1,'It compares the teeth to weapons and uses “like”.'],
+['“oiled”, “piston”, “steel mesh”',['Simile','Semantic field','Dialogue'],1,'These words all belong to the world of machines.'],
+['“It closed its mouth in a death grin.”',['List','Short sentence','Simile'],1,'It is much shorter than the descriptive sentences around it.']]))+
+panel('Choose your best three',box('q2ev','Three short quotations or patterns you will use',true)+`<p class="note">Choose the ones you can say the <b>most</b> about. Want more practice first? Try the <a href="../02-trex/">Question 2 lesson on this extract</a>.</p>`)],
+['Learn the paragraph recipe',()=>panel('Five ingredients',`<div class="grid">${[['p','Point','Say what impression the writer creates.','Bradbury describes the dinosaur as though it has been engineered…'],['e','Evidence','Fit a short quotation into your sentence.','…the word “piston”…'],['m','Method','Name the technique or word type accurately.','…this metaphor…'],['z','Zoom in','Explore what one word makes you think of.','…a piston moves repeatedly, without effort or feeling…'],['f','Effect','Explain what the reader imagines or feels.','…so we picture a creature that will never tire or show mercy.']].map(([k,t,d,x])=>`<div class="tile" style="background:${KEYS.q2[k][1]};border-color:transparent"><b style="color:${KEYS.q2[k][2]}">${t}</b><p>${d}</p><p><i>${x}</i></p></div>`).join('')}</div>`)+
+panel('See the difference',`<div class="grid g2"><div class="tile"><div class="label">Some understanding</div><p>The writer uses a metaphor, “piston”. This shows the dinosaur is strong and makes it sound scary.</p></div><div class="tile"><div class="label" style="color:#047857">Perceptive understanding</div><p>A piston drives forward repeatedly, without effort or feeling, so the reader imagines a creature that will never tire, hesitate or show mercy.</p></div></div>`+quiz([['What has been added?',['A second technique','What the word makes us think of','A longer quotation'],1,'Zooming in on “piston” leads to a much more exact effect.']]))],
+...q2w.map(w=>[w.name,()=>writeStep(w,'q2')]),
+['Read the full Grade 9 answer',()=>panel('Complete model answer',modelBox(q2w.map(w=>w.model).join('\n\n'),'q2'))+panel('Your complete answer',mine(q2w.map(w=>w.id)))],
+['Mark it, then go solo',()=>panel('Mark your own answer',checks('q2c',['All of my quotations come from lines 16 to 26.','I named methods accurately.','I zoomed in on single words.','I explained exact effects and avoided “it makes it interesting”.','I commented on a sentence form as well as words.'])+bands8('language'))+
+panel('Now try it without help',`<p>Close the model, start the timer and write a fresh answer.</p>${timer(10)}<div style="margin-top:14px">${box('q2solo','My timed answer')}</div>`)]
+];
+
+/* ================= QUESTION 3 ================= */
+const q3w=[
+{id:'q3p1',name:'Paragraph 1: the beginning',task:'Explain how the writer uses the beginning to <b>build up</b> to the dinosaur’s arrival.',read:'Reread <b>lines 1 to 13</b>. Notice how much space each paragraph takes up.',
+hints:['What do we hear in line 9? What do we hear in line 11?','How long are the paragraphs just before the dinosaur appears?','Why does the writer let us hear it before we see it?'],
+starters:['At the beginning, Bradbury focuses on…','He then narrows/shifts the focus to…','By delaying…, he makes the reader…'],
+model:`[[w|At the beginning]], Bradbury [[t|opens with a wide view]] of a noisy, living jungle, [[f|which allows the reader to settle into the prehistoric setting.]] [[w|He then removes that noise in an instant]]: the jungle falls still [[e|“as if someone had shut a door”]]. [[t|The next two paragraphs are only a few words long]], moving from [[e|“Silence”]] to [[e|“A sound of thunder”]]. [[f|These isolated lines slow our reading, so that we wait and listen alongside the hunters.]] [[t|Bradbury also delays naming the creature]], [[f|making us hear its power before we are allowed to see it. By the time it steps out of the mist, our own imagination has already made it frightening.]]`,
+why:['It follows a <b>movement</b>: noise, silence, thunder, arrival.','It explains what very short paragraphs do to the reader’s pace.','It never drifts into analysing single words, which belongs in Question 2.'],
+improve:'Underline your structural words, such as <b>opens</b>, <b>shifts</b>, <b>delays</b> or <b>narrows</b>. If you have fewer than two, add one.'},
+{id:'q3p2',name:'Paragraph 2: the shifts in focus',task:'Explain how and why the writer keeps <b>changing the focus</b> between the Monster and Eckels.',read:'Look over <b>lines 14 to 53</b>. Put an M beside parts about the Monster and an E beside parts about Eckels.',
+hints:['Which part gets a long, slow description? Which parts are quick dialogue?','How does Eckels change between line 3 and line 47?','What happens to the tension each time we leave the Monster?'],
+starters:['As the source develops, the focus alternates between…','This contrast between long description and short dialogue…','Eckels’ confidence at the start is reversed when…'],
+model:`[[w|As the source develops]], [[t|the focus alternates between the Monster and Eckels]]. [[t|A long paragraph moves gradually over the dinosaur’s body, from its legs up to its head]], [[f|so the reader has to look up at it, piece by piece, just as the hunters do.]] [[w|Bradbury then cuts to rapid dialogue]], in which Eckels’ fear grows with every line. [[f|Each time we leave the Monster we lose sight of what it is doing, so even a conversation feels dangerous.]] [[t|These shifts also trace a reversal in Eckels.]] [[w|Near the start]] he lists the animals he has hunted, but [[w|later]] he admits he has [[e|“met my match”]]. [[f|The reader watches his confidence shrink as the threat grows, and begins to doubt that he will survive.]]`,
+why:['It explains <b>why</b> the focus changes, not just that it does.','It links two distant moments (the boast and the confession) to show development.','It notices the order of the description: legs first, head last.'],
+improve:'Check that you have connected <b>two different parts</b> of the source. Structure is about how the parts work together.'},
+{id:'q3p3',name:'Paragraph 3: the ending',task:'Explain how the writer <b>ends</b> the source and how the ending connects to earlier moments.',read:'Reread <b>lines 54 to 64</b>, then look back at line 12.',
+hints:['Which sound from line 12 returns in line 58?','How long is the final paragraph compared with the one before it?','What do we still not know about Eckels?'],
+starters:['Towards the end, the pace…','This echoes the earlier moment when…','The final single-sentence paragraph…'],
+model:`[[w|Towards the end]], [[t|the slow build-up finally breaks into action]], and the noise that vanished earlier returns as gunfire, roaring and [[e|“lizard thunder”]]. [[t|This echoes the first “sound of thunder”]], [[f|so the danger that was once a distant warning is now on top of the men.]] [[w|After this crowded, violent paragraph]], [[t|Bradbury ends with a single sentence standing alone]] and holds back its main verb, [[e|“fell”]], until the last word. [[f|The sudden stop leaves the reader stunned rather than relieved.]] [[t|The focus has also moved away from Eckels, whose fate is left unanswered.]] [[f|Because this is the middle of a longer story, we are left asking what his panic will cost him.]]`,
+why:['It links the ending back to the beginning through sound.','It comments on the shape of the final paragraph and the position of the last word.','It uses the introduction’s clue that this is the <b>middle</b> of a story.'],
+improve:'Finish with a question the reader is left asking. It proves that you have thought about the effect of the ending.'}
+];
+const Q3=[
+['Understand the question',()=>panel('What the question asks',`<p>How has the writer <b>structured</b> the text to interest you as a reader? You need to use the <b>whole</b> source.</p><div class="grid g3"><div class="tile"><b>8 marks</b><p>The same as Question 2.</p></div><div class="tile"><b>AO2: structure</b><p>The order, focus and shape of the text.</p></div><div class="tile"><b>About 10 minutes</b><p>Beginning, middle and end is a clear plan.</p></div></div><p class="note">Think like a film director. Where is the camera pointing now? When does it move? Why does it move <b>then</b>?</p>`)+
+panel('Language or structure?',quiz([
+['The writer delays the dinosaur’s arrival.',['Language','Structure'],1,'It is about when information is given.'],
+['The simile “like berries” makes the men seem fragile.',['Language','Structure'],0,'It is about the meaning of words. Save it for another question.'],
+['The focus shifts from the Monster to Eckels.',['Language','Structure'],1,'A change of focus is one of the most useful structural features.'],
+['The final paragraph is a single sentence.',['Language','Structure'],1,'It is about the shape of the text and where the sentence is placed.']]))],
+['Map the source',()=>panel('The journey of the text',`<p>Each stage has a job. Cover the right-hand column and see if you can explain it first.</p><div class="scroll"><table><tr><th>Lines</th><th>Where the focus is</th><th>What it does to the reader</th></tr><tr><td>1–9</td><td>Noisy jungle and an excited Eckels</td><td>Sets the scene and creates anticipation</td></tr><tr><td>10–13</td><td>Sudden silence, thunder, arrival</td><td>Slows us down and builds suspense</td></tr><tr><td>14–28</td><td>The dinosaur, from legs to head, then on the move</td><td>Makes us take in its size gradually</td></tr><tr><td>29–40</td><td>Whispered dialogue between Eckels and Travis</td><td>Shows conflict and growing fear</td></tr><tr><td>41–53</td><td>The Monster looks up, then Eckels freezes</td><td>Alternates threat and helplessness</td></tr><tr><td>54–63</td><td>The attack</td><td>Releases the tension in fast action</td></tr><tr><td>64</td><td>The fall</td><td>Stops the action and leaves questions</td></tr></table></div>`)+
+panel('Choose your three moments',box('q3ev','One moment from the beginning, one shift and one from the ending',true))],
+['Learn the paragraph recipe',()=>panel('Four ingredients',`<div class="grid">${[['w','Where','Say which part of the text you mean.','At the beginning… / As the source develops… / Towards the end…'],['t','Structural feature','Name what the writer does with order, focus or shape.','…the writer delays naming the creature…'],['e','Evidence','Use a brief quotation or refer to a moment.','…moving from “Silence” to “A sound of thunder”…'],['f','Effect','Explain why it happens at that point and what the reader thinks.','…so we wait and listen alongside the hunters.']].map(([k,t,d,x])=>`<div class="tile" style="background:${KEYS.q3[k][1]};border-color:transparent"><b style="color:${KEYS.q3[k][2]}">${t}</b><p>${d}</p><p><i>${x}</i></p></div>`).join('')}</div>`)+
+panel('Useful structure words',`<div class="grid g3"><div class="tile"><b>Focus</b><p>opens with, narrows, shifts, returns to</p></div><div class="tile"><b>Time and pace</b><p>delays, slows, builds, interrupts</p></div><div class="tile"><b>Links</b><p>echoes, contrasts, reverses, foreshadows</p></div></div>`)],
+...q3w.map(w=>[w.name,()=>writeStep(w,'q3')]),
+['Read the full Grade 9 answer',()=>panel('Complete model answer',modelBox(q3w.map(w=>w.model).join('\n\n'),'q3'))+panel('Your complete answer',mine(q3w.map(w=>w.id)))],
+['Mark it, then go solo',()=>panel('Mark your own answer',checks('q3c',['I wrote about the beginning, the middle and the end.','I explained at least one shift in focus.','I explained <b>why</b> something happens at that point.','I linked two different parts of the source.','I avoided analysing similes and metaphors.'])+bands8('structure'))+
+panel('Now try it without help',`<p>Close the model, start the timer and write a fresh answer.</p>${timer(10)}<div style="margin-top:14px">${box('q3solo','My timed answer')}</div>`)]
+];
 
 /* ================= QUESTION 4 ================= */
 const q4w=[
@@ -298,15 +398,16 @@ function escapeHtml(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'
 function mine(ids){const t=ids.map(i=>store.get(i).trim()).filter(Boolean);if(!t.length)return '<p class="muted">Your paragraphs will be collected here once you have written them in the earlier steps.</p>';const words=t.join(' ').split(/\s+/).length;return `<p class="muted">${words} words so far, ${t.length} of ${ids.length} sections written.</p><div id="mine">${t.map(x=>`<p style="white-space:pre-wrap">${escapeHtml(x)}</p>`).join('')}</div><div class="actions"><button class="btn" data-copy>Copy my answer</button></div>`}
 
 /* ================= NAVIGATION ================= */
-const QS={q4:{t:'Question 4: Evaluation',s:'20 marks · Eckels and the Monster',steps:Q4},q5:{t:'Question 5: Creative writing',s:'40 marks · Story or description',steps:Q5}};
-let q='q4',n=0,tick=null;
+const QS={q1:{t:'Question 1: Find facts',s:'4 marks · Lines 1 to 9',steps:Q1},q2:{t:'Question 2: Language',s:'8 marks · Lines 16 to 26',steps:Q2},q3:{t:'Question 3: Structure',s:'8 marks · Whole source',steps:Q3},q4:{t:'Question 4: Evaluation',s:'20 marks · Eckels and the Monster',steps:Q4},q5:{t:'Question 5: Creative writing',s:'40 marks · Story or description',steps:Q5}};
+const ORDER=Object.keys(QS),after=k=>ORDER[(ORDER.indexOf(k)+1)%ORDER.length];
+let q='q1',n=0,tick=null;
 function done(k){return store.get('done-'+k).split(',').filter(Boolean)}
 function stopTimer(){clearInterval(tick);tick=null}
 function render(focus){
  stopTimer();rid=0;const S=QS[q].steps,d=done(q);
  $('#tabs').innerHTML=Object.entries(QS).map(([k,v])=>`<button class="tab" data-q="${k}" aria-pressed="${k===q}"><b>${v.t}</b><span>${v.s}</span></button>`).join('');
  $('#nav').innerHTML=S.map(([t],i)=>`<button data-n="${i}" ${i===n?'aria-current="step"':''}>${d.includes(String(i))?'✓':i+1+'.'} ${t}</button>`).join('');
- $('#main').innerHTML=`<section class="panel"><div class="eyebrow">${QS[q].t.split(':')[0]} · Step ${n+1} of ${S.length}</div><h2>${S[n][0]}</h2><div class="bar" role="progressbar" aria-label="Steps completed" aria-valuemin="0" aria-valuemax="${S.length}" aria-valuenow="${d.length}"><i style="width:${d.length/S.length*100}%"></i></div></section>${S[n][1]()}<div class="foot"><button class="btn" data-n="${n-1}" ${n?'':'disabled'}>← Back</button>${n<S.length-1?`<button class="btn primary" data-next>Done, next step →</button>`:`<button class="btn primary" data-finish>Finish: go to ${q==='q4'?'Question 5':'Question 4'} →</button>`}</div><p class="muted" style="font-size:14px">Your writing is saved on this device only. Model answers are teaching examples written for this page and aimed at the top mark level. They are not official AQA answers, and grades are awarded across the whole qualification.</p>`;
+ $('#main').innerHTML=`<section class="panel"><div class="eyebrow">${QS[q].t.split(':')[0]} · Step ${n+1} of ${S.length}</div><h2>${S[n][0]}</h2><div class="bar" role="progressbar" aria-label="Steps completed" aria-valuemin="0" aria-valuemax="${S.length}" aria-valuenow="${d.length}"><i style="width:${d.length/S.length*100}%"></i></div></section>${S[n][1]()}<div class="foot"><button class="btn" data-n="${n-1}" ${n?'':'disabled'}>← Back</button>${n<S.length-1?`<button class="btn primary" data-next>Done, next step →</button>`:`<button class="btn primary" data-finish>Finish: go to ${QS[after(q)].t.split(':')[0]} →</button>`}</div><p class="muted" style="font-size:14px">Your writing is saved on this device only. Model answers are teaching examples written for this page and aimed at the top mark level. They are not official AQA answers, and grades are awarded across the whole qualification.</p>`;
  $$('[data-draft]').forEach(e=>{e.value=store.get(e.dataset.draft);count(e)});
  $$('[data-check]').forEach(e=>e.checked=store.get('c-'+e.dataset.check)==='1');
  const nav=$('#nav'),cur=$('[aria-current]',nav);if(cur&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=cur.offsetLeft-nav.offsetLeft-20;
@@ -314,14 +415,14 @@ function render(focus){
 }
 function count(e){const c=e.nextElementSibling,w=e.value.trim();if(c)c.textContent=(w?w.split(/\s+/).length:0)+' words'}
 function go(k,i){const h=`#${k}-${i+1}`;if(location.hash===h)render(true);else location.hash=h}
-function read(){const m=/^#(q4|q5)-(\d+)$/.exec(location.hash);if(m){q=m[1];n=Math.min(QS[q].steps.length,Math.max(1,+m[2]))-1}return !!m}
+function read(){const m=/^#(q[1-5])-(\d+)$/.exec(location.hash);if(m){q=m[1];n=Math.min(QS[q].steps.length,Math.max(1,+m[2]))-1}return !!m}
 function mark(){const d=new Set(done(q));d.add(String(n));store.set('done-'+q,[...d].join(','))}
 addEventListener('hashchange',()=>{read();render(true)});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.draft){store.set(t.dataset.draft,t.value);count(t)}if(t.dataset.check)store.set('c-'+t.dataset.check,t.checked?'1':'0')});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
  if(D.q)go(D.q,0);
  else if('next' in D){mark();go(q,n+1)}
- else if('finish' in D){mark();go(q==='q4'?'q5':'q4',0)}
+ else if('finish' in D){mark();go(after(q),0)}
  else if(D.n)go(q,+D.n);
  else if(D.path){store.set('path',D.path);const y=scrollY;render();scrollTo(0,y)}
  else if(D.reveal){const x=document.getElementById(D.reveal);x.hidden=!x.hidden;b.setAttribute('aria-expanded',!x.hidden)}
