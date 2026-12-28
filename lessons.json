@@ -142,5 +142,35 @@
       "Context",
       "AO2"
     ]
+  },
+  {
+    "id": "07",
+    "title": "November 2018 Paper 1: Step-by-Step Solutions",
+    "author": "A Sound of Thunder by Ray Bradbury",
+    "exam": "November 2018",
+    "section": "paper1",
+    "url": "paper1/03-nov-2018-solutions/",
+    "status": "available",
+    "description": "Work through Question 4 and Question 5 one step at a time, with hints, sentence starters and Grade 9 model answers.",
+    "resources": [
+      {
+        "label": "Question paper",
+        "url": "paper1/02-trex/questions.pdf"
+      },
+      {
+        "label": "Source insert",
+        "url": "paper1/02-trex/insert.pdf"
+      }
+    ],
+    "image": "paper1/02-trex/images/time-machine.webp",
+    "imageAlt": "A metal time machine with its door open in a misty jungle",
+    "skills": [
+      "Evaluation",
+      "Creative writing",
+      "Model answers",
+      "Q4",
+      "Q5",
+      "Grade 9"
+    ]
   }
 ]
