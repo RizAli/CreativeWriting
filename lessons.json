@@ -171,5 +171,23 @@
       "Q1 to Q5",
       "Grade 9"
     ]
+  },
+  {
+    "id": "08",
+    "title": "Question 5 Writing Lab",
+    "author": "10 writing skills · 82 examples · 50 rewrites",
+    "exam": "Paper 1 Question 5",
+    "section": "paper1",
+    "url": "https://rizsources.com/english-language/question-5-writing-lab/",
+    "status": "available",
+    "description": "Turn basic sentences into stronger ones. Learn each technique, choose the best sentence with instant sound feedback, then write your own.",
+    "resources": [],
+    "skills": [
+      "Creative writing",
+      "Show, not tell",
+      "Sentence variety",
+      "Openings and endings",
+      "Q5"
+    ]
   }
 ]
